@@ -5,6 +5,8 @@ interface PollPageProps {
   params: { id: string };
 }
 
+export const dynamic = "force-dynamic";
+
 export default function PollDetailPage({ params }: PollPageProps) {
   const poll = getPollById(params.id);
   if (!poll) return notFound();

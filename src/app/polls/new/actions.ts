@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { createPoll } from "@/lib/polls";
 
 export async function createPollAction(formData: FormData) {
@@ -10,6 +11,7 @@ export async function createPollAction(formData: FormData) {
     throw new Error("Question is required");
   }
   const poll = createPoll(question, options);
+  revalidatePath("/polls");
   redirect(`/polls/${poll.id}`);
 }
 

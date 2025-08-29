@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { listPolls } from "@/lib/polls";
 
+export const dynamic = "force-dynamic";
+
 export default function PollsListPage() {
   const polls = listPolls();
   return (
